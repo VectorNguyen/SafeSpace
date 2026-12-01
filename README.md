@@ -1,157 +1,151 @@
-# SSFRMS - Self-Storage Facility Rental Management System
+<div align="center">
 
-Hệ thống quản lý và cho thuê kho tự quản thông minh (SafeSpace Self-Storage), bao gồm API Backend trên nền tảng **.NET 10** và Giao diện khách hàng Frontend trên nền tảng **React (Vite)**.
+# 📦 SafeSpace
 
----
+**Self-Storage Facility Rental & Management System**
 
-> **Quy định cho công cụ AI (Claude, Cursor, Copilot, Codex…):** AI hỗ trợ phân tích, sửa file và kiểm thử;
-> **không tạo commit, push, tạo PR hoặc merge, không thay đổi danh tính Git**. Thành viên đọc hiểu, kiểm tra rồi tự thao tác.
-> Dùng nhánh riêng → PR → review bởi thành viên khác → merge vào `main`; không push thẳng `main`.
-> Ghi nhận đóng góp và việc dùng AI theo yêu cầu môn học. Kiểm tra theo phạm vi tại [`docs/verification.md`](docs/verification.md).
-> Quy tắc đầy đủ cho AI nằm trong [`AGENTS.md`](AGENTS.md).
+A full-stack web platform for renting and operating self-storage units, from online booking and payment to QR door access, renewals, returns and refunds, across 12 facilities and 5 user roles.
 
-## 📋 Yêu Cầu Môi Trường (Prerequisites)
+![.NET](https://img.shields.io/badge/.NET_10-512BD4?logo=dotnet&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 
-Trước khi chạy dự án, hãy đảm bảo máy tính đã cài đặt các công cụ sau:
-- **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)** (hoặc phiên bản .NET tương thích)
-- **[Node.js](https://nodejs.org/)** (>= 22.12) & **npm**
-- **[Microsoft SQL Server](https://www.microsoft.com/sql-server/sql-server-downloads)** (SQL Server Express, Developer Edition, LocalDB hoặc chạy qua Docker)
-- **[Git](https://git-scm.com/)**
+</div>
 
 ---
 
-## ⚡ Khởi Chạy Nhanh Toàn Bộ Hệ Thống
+## 📖 About
 
-Sau khi cấu hình database/API và cài dependencies ở cả thư mục gốc lẫn FE, bạn có thể khởi chạy đồng thời **Backend (.NET)**, **Frontend (Vite React)** và **Ngrok tunnel** chỉ với một lệnh duy nhất:
+SafeSpace was built as a **team project at FPT University** (Sep – Nov 2026) and presented to the school's evaluation council.
+The original repository is [`ryocoding13/SSFRMS`](https://github.com/ryocoding13/SSFRMS), where the team's issues and pull requests live.
+This repository is my copy with the full commit history. I maintain it and keep improving it after the course.
 
+## ✨ Features
+
+| Role | What they can do |
+|---|---|
+| **Customer** | Browse facilities on a map, check unit availability by start date, book a unit for 1–99 months, pay online (PayOS) or at the counter, open the door with a QR code / PIN, renew, book a return appointment, request support |
+| **Facility Staff** | Daily task board for check-ins, returns and support; hand over units; inspect returned units; handle on-site incidents |
+| **Facility Manager** | Manage units, prices and statuses; monitor contracts and overdue cases; confirm settlements and refunds in one click; view facility reports |
+| **Operations Manager** | Manage all facilities; set deposit, renewal, cancellation, return and overdue policies; manage fees and discounts; system-wide revenue and usage reports |
+| **System Admin** | Manage accounts and roles, facility-scoped permissions, login history and activity logs |
+
+**Highlights**
+- 🗺️ **Live unit map:** shows free, rented (with expected end date) and held units. A unit is held while another customer is paying, with a countdown.
+- 🔐 **QR / PIN door access:** valid only during the rental period and locked automatically from the return appointment day.
+- 💳 **PayOS payment integration** with webhook confirmation and timed holds (15 min online, 24 h at the counter).
+- 📄 **Auto-generated contract PDF** (Vietnamese) sent to the customer by email.
+- 🧾 **Return & refund flow:** rent is charged up to the return date, the unit is inspected, then the manager confirms the refund.
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Frontend** | React 19, Vite, Leaflet (maps), qrcode / jsQR, jsPDF |
+| **Backend** | ASP.NET Core (.NET 10) Minimal API, Entity Framework Core, JWT authentication, BCrypt, Swagger |
+| **Database** | Microsoft SQL Server |
+| **Integrations** | PayOS (payments), MailKit (email), QuestPDF (contracts) |
+| **Testing** | xUnit + integration tests (backend), Node test runner + Playwright (frontend) |
+| **DevOps** | Docker Compose, GitHub Actions CI, Caddy / Nginx |
+
+## 🏗️ Architecture
+
+```text
+React 19 + Vite (Customer / Staff / Manager / Ops / Admin areas)
+        │  REST + Bearer JWT
+        ▼
+StorageProject.Api             Minimal API endpoints, auth, Swagger
+        ▼
+StorageProject.Infrastructure  Business services, EF Core, migrations, seeder
+        ▼
+SQL Server
+
+StorageProject.Core            Entities, DTOs, service interfaces
+```
+
+See [`docs/architecture.md`](docs/architecture.md) and [`docs/business-rules.md`](docs/business-rules.md) for details.
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [Node.js](https://nodejs.org/) ≥ 22.12
+- [SQL Server](https://www.microsoft.com/sql-server/sql-server-downloads) (Express, Developer, LocalDB or Docker)
+
+### 1. Database & backend
+Set the connection string in `StorageProject.Api/appsettings.json` (default: `Server=.\SQLEXPRESS;Database=SSFRMS;...`), then run:
+
+```bash
+dotnet tool restore
+dotnet ef database update --project StorageProject.Infrastructure --startup-project StorageProject.Api
+dotnet run --project StorageProject.Api --launch-profile http
+```
+
+- API: `http://localhost:5151`
+- Swagger: `http://localhost:5151/index.html`
+- Health check: `http://localhost:5151/health`
+
+Sample data (roles, 12 facilities, unit types, prices, accounts) is seeded on first run.
+
+### 2. Frontend
+```bash
+cd SafeSpace-Customer-UI/SafeSpace-Customer-UI
+npm install
+cp .env.example .env.local   # VITE_USE_API=true, VITE_API_URL=http://localhost:5151
+npm run dev
+```
+Open `http://127.0.0.1:5173`.
+
+### Or run everything at once
+From the repository root (backend + frontend + ngrok tunnel for PayOS webhooks):
 ```bash
 npm ci
 npm --prefix SafeSpace-Customer-UI/SafeSpace-Customer-UI ci
 npm run dev
 ```
 
-* **[BACKEND]**: `http://localhost:5151`
-* **[FRONTEND]**: `http://127.0.0.1:5173`
-* **[NGROK]**: Tự động forward public domain tới `http://localhost:5151` (phục vụ webhook PayOS)
-* **Dừng toàn bộ**: Nhấn `Ctrl + C` trong terminal.
+## 🔑 Demo Accounts
 
----
+| Role | Username | Password |
+|---|---|---|
+| Customer | `customer01` | `Customer@123` |
+| Operations Manager | `ops01` | `Ops@123` |
+| System Admin | `admin` | `Admin@123` |
+| Facility Staff / Manager | `Staff_NLB` / `Manager_NLB` | `Staff@123` / `Manager@123` |
 
-## 🚀 Hướng Dẫn Cài Đặt Chi Tiết
+> Each facility has its own staff and manager accounts. Replace `NLB` with the facility code: `HL`, `PX`, `TT`, `PMH`, `BTH`, `NB`, `BC`, `TD`, `GV`, `TB`, `BTA`.
 
----
-
-### 2. Thiết lập & Khởi động Backend (.NET Web API)
-
-1. **Cấu hình Connection String**:
-   Mở file `StorageProject.Api/appsettings.json` và kiểm tra chuỗi kết nối cơ sở dữ liệu:
-   ```json
-   "ConnectionStrings": {
-     "DefaultConnection": "Server=.\\SQLEXPRESS;Database=SSFRMS;Trusted_Connection=True;TrustServerCertificate=True;"
-   }
-   ```
-   Đây là cấu hình local minh họa. Nếu có mật khẩu/khóa thật, dùng biến môi trường hoặc .NET User Secrets; không ghi vào cấu hình được commit.
-
-   *(Nếu bạn không dùng `SQLEXPRESS`, đổi thành tên máy chủ của bạn, ví dụ `Server=localhost;...` hoặc `Server=(localdb)\\mssqllocaldb;...`)*.
-
-2. **Khôi phục công cụ Entity Framework Core & Chạy Migration**:
-   Tại thư mục gốc dự án, chạy lệnh:
-   ```bash
-   dotnet tool restore
-   dotnet ef database update --project StorageProject.Infrastructure --startup-project StorageProject.Api
-   ```
-
-3. **Khởi chạy Backend API**:
-   ```bash
-   dotnet run --project StorageProject.Api --launch-profile http
-   ```
-   - **Backend Base URL:** `http://localhost:5151`
-   - **Swagger UI (Tài liệu API):** `http://localhost:5151/index.html`
-   - **Kiểm tra trạng thái:** `http://localhost:5151/health`
-
-> 💡 **Lưu ý:** Khi khởi chạy lần đầu, hệ thống sẽ tự động khởi tạo dữ liệu mẫu (Roles, Cơ sở kho, Loại kho, Bảng giá, Tài khoản mẫu) thông qua `DbSeeder`.
-
----
-
-### 3. Thiết lập & Khởi động Frontend (SafeSpace Customer UI)
-
-1. **Di chuyển vào thư mục Frontend**:
-   ```bash
-   cd SafeSpace-Customer-UI/SafeSpace-Customer-UI
-   ```
-
-2. **Cài đặt thư viện dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Cấu hình biến môi trường**:
-   Chép `.env.example` thành `.env.local`, chỉnh địa chỉ API; không commit cấu hình riêng hoặc bí mật:
-   ```env
-   VITE_USE_API=true
-   VITE_API_URL=http://localhost:5151
-   ```
-
-4. **Khởi chạy Frontend**:
-   ```bash
-   npm run dev
-   ```
-   - Mở trình duyệt tại: `http://localhost:5173` (hoặc cổng được hiển thị trên terminal).
-   - Kiểm tra request trong DevTools và thử đăng nhập để xác nhận kết nối; việc giao diện render không chứng minh API đã hoạt động.
-
----
-
-## 🔑 Tài Khoản Dùng Thử Mặc Định (Seed Data)
-
-Hệ thống đã tạo sẵn các tài khoản để kiểm thử quy trình:
-
-| Quyền hạn | Tên đăng nhập (Username) | Mật khẩu (Password) | Mô tả |
-|-----------|--------------------------|---------------------|-------|
-| **CUSTOMER** | `customer01` | `Customer@123` | Khách hàng duy nhất (Nguyễn Văn An) — đứng tên 45 hợp đồng đang thuê ở cả 12 cơ sở |
-| **OPERATIONS** | `ops01` | `Ops@123` | Quản lý vận hành kinh doanh |
-| **ADMIN** | `admin` | `Admin@123` | Quản trị viên hệ thống |
-| **Theo cơ sở (#60)** | `Staff_NLB`, `Manager_NLB` | `Staff@123` / `Manager@123` | Mỗi cơ sở một nhân viên (`#/staff`) + một quản lý (`#/manager`), họ tên thật, thay `NLB` bằng mã: HL, PX, TT, PMH, BTH, NB, BC, TD, GV, TB, BTA. Danh sách họ tên: `.agents/skills/resetdb/references/credentials.md` |
-
-*(Bạn cũng có thể bấm nút **"Đăng ký"** trực tiếp trên giao diện để tạo tài khoản mới)*.
-
----
-
-## 🧠 Chế độ API và kiểm thử giao diện
-
-- `VITE_USE_API=true`: dùng backend theo cấu hình `.env.local`; dữ liệu API đi qua `ApiProvider` và `apiMappers.js`.
-- `VITE_USE_API=false`: dùng chế độ lưu trình duyệt để thử giao diện; không xác nhận dữ liệu SQL Server/PayOS thật.
-- Có script mock riêng `npm run dev:mock` và `npm run dev:business`; đọc script/cấu hình trước khi dùng.
-- Quy định mới: mock/offline phải nhận biết khi kiểm thử, API lỗi không được giả thành công. Đây là yêu cầu cho các lần sửa liên quan;
-  bản cập nhật tài liệu này không bổ sung banner hay thay đổi cơ chế fallback trong code hiện có.
-
----
-
-## 📂 Cấu Trúc Dự Án (Project Structure)
+## 📂 Project Structure
 
 ```text
-SSFRMS/
-├── StorageProject.Api/                 # .NET 10 Minimal API, endpoints, cấu hình
-├── StorageProject.Core/                # Entities, DTOs, interfaces
-├── StorageProject.Infrastructure/      # EF Core, migrations, seeder, services
-├── StorageProject.Tests/               # Kiểm thử backend
-├── SafeSpace-Customer-UI/
-│   └── SafeSpace-Customer-UI/
-│       ├── src/app/                    # App, router, state, config
-│       ├── src/features/               # Màn hình và chức năng theo vai trò
-│       ├── src/shared/                 # API, components, styles, utils
-│       ├── tests/
-│       └── .env.example                # Cấu hình mẫu; chép thành .env.local
-├── AGENTS.md                           # Quy định làm việc
-└── docs/verification.md                # Kiểm tra theo phạm vi, điều kiện merge
+SafeSpace/
+├── StorageProject.Api/               # Minimal API endpoints & configuration
+├── StorageProject.Core/              # Entities, DTOs, interfaces
+├── StorageProject.Infrastructure/    # EF Core, services, migrations, seeder
+├── StorageProject.Tests/             # Unit tests
+├── StorageProject.IntegrationTests/  # API integration tests
+├── SafeSpace-Customer-UI/            # React + Vite frontend
+├── deploy/                           # Docker Compose, Caddy, Nginx
+├── .github/workflows/                # CI / deployment pipelines
+└── docs/                             # Architecture, business rules, API docs
 ```
+
+## 👥 Team
+
+| Member | GitHub |
+|---|---|
+| Thắng Nguyễn | [@VectorNguyen](https://github.com/VectorNguyen) |
+| — | [@ryocoding13](https://github.com/ryocoding13) |
+| — | [@maingocse](https://github.com/maingocse) |
+| — | [@TienPhanSE](https://github.com/TienPhanSE) |
+
+**My contributions:** most of the React frontend (customer, staff, manager, operations and admin screens), the UI design in Figma, backend services for the return, refund and renewal flows, and the business rules for unit holds, overdue handling and door access.
 
 ---
 
-## 🛠️ Tính Năng Đã Tích Hợp (Customer Scope)
-
-- **Tìm kiếm & Đặt kho**: Tìm kiếm cơ sở, kiểm tra phòng trống theo thời gian thực, tạo đơn đặt chỗ (Reservation).
-- **Hợp đồng & Bàn giao**: Xem danh sách hợp đồng đang thuê, xác nhận bàn giao nhận kho (Handover).
-- **Gia hạn & Trả kho**: Gửi yêu cầu gia hạn hợp đồng (Renewal), yêu cầu trả kho.
-- **Hỗ trợ khách hàng**: Tạo vé hỗ trợ sự cố, xem tiến độ giải quyết, hủy vé hỗ trợ.
-- **Xác thực JWT**: Đăng nhập, đăng ký, tự động đính kèm Bearer Token vào các yêu cầu bảo mật.
-- **Chế độ kiểm thử**: phân biệt API thật và chế độ lưu trình duyệt; kết quả mock không thay cho kiểm chứng backend/SQL Server.
+<div align="center">
+Built at <b>FPT University</b> · 2026
+</div>
