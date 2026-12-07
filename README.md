@@ -23,7 +23,7 @@
 
 **SafeSpace** was engineered as a capstone team project at **FPT University** (Sep – Nov 2026) and defended before the university's evaluation council.
 - The original team repository (with full sprint issues & pull requests) lives at [`ryocoding13/SSFRMS`](https://github.com/ryocoding13/SSFRMS).
-- This repository preserves the full commit history and serves as my actively maintained edition where I continue refining workflows, UI polish, and operational reliability.
+- This repository preserves the full commit history of the completed capstone project.
 
 | Metric | Scope |
 |---|---|
@@ -277,9 +277,9 @@ SafeSpace/
 | Member | GitHub |
 |---|---|
 | **Thắng Nguyễn** | [@VectorNguyen](https://github.com/VectorNguyen) |
-| Teammate | [@ryocoding13](https://github.com/ryocoding13) |
-| Teammate | [@maingocse](https://github.com/maingocse) |
-| Teammate | [@TienPhanSE](https://github.com/TienPhanSE) |
+| **Đạt Huỳnh** | [@ryocoding13](https://github.com/ryocoding13) |
+| **Ngọc Mai** | [@maingocse](https://github.com/maingocse) |
+| **Phan Tiến** | [@TienPhanSE](https://github.com/TienPhanSE) |
 
 **My core contributions:** Designed the UI system in Figma and built the majority of the **React 19 multi-portal frontend** (Customer, Facility Staff, Facility Manager, Operations Manager, and System Admin), engineered the backend **return, deposit refund, and contract renewal services**, and implemented the core domain business rules for **timed unit holds, overdue escalation, and QR/PIN door access**.
 
