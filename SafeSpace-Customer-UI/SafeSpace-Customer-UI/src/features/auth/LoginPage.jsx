@@ -16,6 +16,7 @@ import { Button, Field } from "../../shared/components/UI.jsx";
 import { go, href } from "../../app/router.js";
 import { homeFor, isOpsRoles, isBusinessRoles } from "../../shared/utils/roles.js";
 import { useApp } from "../../app/state/AppProvider.jsx";
+import { OPS_PASSWORD } from "../facility-operations/data/facilityOperationsSeed.js";
 import { safeNext } from "./utils/safeNext.js";
 import { ForgotPassword } from "./components/ForgotPasswordDialog.jsx";
 
@@ -25,7 +26,7 @@ import { ForgotPassword } from "./components/ForgotPasswordDialog.jsx";
  */
 export function LoginPage({ query }) {
   // Lấy hàm đăng nhập và thông tin phiên hiện tại từ AppProvider.
-  const { login, authed, isAdmin, roles } = useApp();
+  const { login, logout, authed, isAdmin, roles, mode, data } = useApp();
 
   // Trang cần đến sau khi đăng nhập.
   // safeNext xử lý giá trị next trước khi dùng để chuyển trang.
@@ -95,6 +96,33 @@ export function LoginPage({ query }) {
     go(home === "overview" ? next : next.startsWith(home) ? next : home);
   };
 
+  const quickDemoLogin = async (roleKey) => {
+    setErrors({});
+    setBusy(true);
+    try {
+      if (roleKey === "customer" && data?.user) {
+        const res = await login({ identifier: data.user.email || data.user.username, password: data.user.password });
+        if (res.ok) go(next);
+        return;
+      }
+      if (roleKey === "staff") {
+        const res = await login({ identifier: "long.tran", password: OPS_PASSWORD });
+        if (res.ok) go("staff");
+        return;
+      }
+      if (roleKey === "manager") {
+        const res = await login({ identifier: "ha.pham", password: OPS_PASSWORD });
+        if (res.ok) go("manager");
+        return;
+      }
+      if (authed) await logout();
+      if (roleKey === "business") go("business");
+      if (roleKey === "admin") go("admin");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // Giá trị các ô nhập được lấy từ form và cập nhật qua hàm set.
   // noValidate tắt kiểm tra mặc định của trình duyệt để dùng lỗi ở trên.
   // Nút quên mật khẩu có type="button" nên không gửi form.
@@ -104,6 +132,38 @@ export function LoginPage({ query }) {
       <form className="panel auth__card" onSubmit={submit} noValidate>
         <h1>Đăng nhập</h1>
         <p className="lead">Dành cho khách hàng đã có tài khoản và nhân viên được cấp quyền.</p>
+        {mode === "local" && (
+          <div
+            style={{
+              marginBottom: "16px",
+              padding: "12px 14px",
+              borderRadius: "10px",
+              border: "1px solid #bfdbfe",
+              background: "#eff6ff",
+            }}
+          >
+            <p style={{ margin: "0 0 8px", fontSize: "13px", fontWeight: 600, color: "#1e3a8a" }}>
+              Vào nhanh chế độ Demo (không cần mật khẩu)
+            </p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+              <Button type="button" variant="secondary" disabled={busy} onClick={() => quickDemoLogin("customer")}>
+                Khách hàng
+              </Button>
+              <Button type="button" variant="secondary" disabled={busy} onClick={() => quickDemoLogin("staff")}>
+                Nhân viên cơ sở
+              </Button>
+              <Button type="button" variant="secondary" disabled={busy} onClick={() => quickDemoLogin("manager")}>
+                Quản lý cơ sở
+              </Button>
+              <Button type="button" variant="secondary" disabled={busy} onClick={() => quickDemoLogin("business")}>
+                Vận hành KD
+              </Button>
+              <Button type="button" variant="secondary" disabled={busy} onClick={() => quickDemoLogin("admin")}>
+                Quản trị viên
+              </Button>
+            </div>
+          </div>
+        )}
         {errors.form && <p className="form-error" role="alert">{errors.form}</p>}
         <Field label="Tên đăng nhập hoặc Email" error={errors.identifier}>
           <input autoComplete="username" placeholder="Nhập tên đăng nhập hoặc email" value={form.identifier} onChange={(e) => set("identifier", e.target.value)} />
