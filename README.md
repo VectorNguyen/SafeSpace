@@ -6,6 +6,7 @@
 
 **An enterprise-grade full-stack platform for renting and operating self-storage units end-to-end — from live interactive unit maps, timed payment holds, and PayOS webhooks to QR/PIN smart door access, Vietnamese PDF contracts, renewals, inspections, and deposit refunds across 12 facilities and 5 user roles.**
 
+[![Live Demo](https://img.shields.io/badge/Try_Live_Demo-GitHub_Pages-0EA5E9?style=for-the-badge&logo=githubpages&logoColor=white)](https://vectornguyen.github.io/SafeSpace/)
 [![.NET 10](https://img.shields.io/badge/.NET-10_Minimal_API-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
@@ -13,7 +14,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose_+_Caddy-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 
-[**About**](#-about) · [**Screenshots**](#-interface-preview) · [**Rental Lifecycle**](#-end-to-end-rental-lifecycle) · [**5 Role Portals**](#-features-by-role) · [**Engineering Highlights**](#-key-engineering-highlights) · [**Architecture & Workers**](#-system-architecture) · [**Quickstart**](#-getting-started) · [**Demo Accounts**](#-demo-accounts)
+[**Live Demo**](https://vectornguyen.github.io/SafeSpace/) · [**About**](#-about) · [**Screenshots**](#-interface-preview) · [**Rental Lifecycle**](#-end-to-end-rental-lifecycle) · [**5 Role Portals**](#-features-by-role) · [**Engineering Highlights**](#-key-engineering-highlights) · [**Architecture & Workers**](#-system-architecture) · [**Quickstart**](#-getting-started) · [**Demo Accounts**](#-demo-accounts)
 
 </div>
 
@@ -36,12 +37,24 @@
 
 ## 🖼️ Interface Preview
 
+> Try the interactive frontend directly at **[vectornguyen.github.io/SafeSpace](https://vectornguyen.github.io/SafeSpace/)** *(standalone browser demo with sample data — no backend or real payments required)*.
+
 <table>
   <tr>
     <td width="33%" align="center">
       <b>Landing &amp; Quick Search</b><br/>
       <img src="docs/screenshots/home.png" width="100%" alt="SafeSpace Home & Quick Search" />
     </td>
+    <td width="33%" align="center">
+      <b>Interactive Leaflet Map (12 Facilities)</b><br/>
+      <img src="docs/screenshots/leaflet-map.png" width="100%" alt="SafeSpace Interactive Leaflet Map" />
+    </td>
+    <td width="33%" align="center">
+      <b>Live Unit Status Map (K01–K12)</b><br/>
+      <img src="docs/screenshots/unit-status-map.png" width="100%" alt="SafeSpace Live Unit Status Map" />
+    </td>
+  </tr>
+  <tr>
     <td width="33%" align="center">
       <b>12 Facilities Directory &amp; Filters</b><br/>
       <img src="docs/screenshots/facilities-map.png" width="100%" alt="SafeSpace Facilities Directory" />
@@ -50,19 +63,23 @@
       <b>Facility Detail &amp; Live Pricing</b><br/>
       <img src="docs/screenshots/unit-grid.png" width="100%" alt="SafeSpace Facility Detail & Booking" />
     </td>
-  </tr>
-  <tr>
     <td width="33%" align="center">
       <b>Customer Portal (Contracts &amp; QR Access)</b><br/>
       <img src="docs/screenshots/customer-portal.png" width="100%" alt="SafeSpace Customer Portal" />
     </td>
+  </tr>
+  <tr>
     <td width="33%" align="center">
       <b>Facility Staff Daily Task Board</b><br/>
       <img src="docs/screenshots/staff-portal.png" width="100%" alt="SafeSpace Staff Portal" />
     </td>
     <td width="33%" align="center">
-      <b>System Admin Account &amp; RBAC Panel</b><br/>
-      <img src="docs/screenshots/admin-portal.png" width="100%" alt="SafeSpace Admin Portal" />
+      <b>Admin Demo Tools (Scanner, Pricing, Logs)</b><br/>
+      <img src="docs/screenshots/admin-demo-tools.png" width="100%" alt="SafeSpace Admin Demo Tools" />
+    </td>
+    <td width="33%" align="center">
+      <b>Smart Door QR / PIN Simulator</b><br/>
+      <img src="docs/screenshots/door-demo.png" width="100%" alt="SafeSpace Smart Door Simulator" />
     </td>
   </tr>
 </table>
