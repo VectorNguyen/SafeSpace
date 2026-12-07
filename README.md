@@ -13,7 +13,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose_+_Caddy-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 
-[**About**](#-about) · [**Rental Lifecycle**](#-end-to-end-rental-lifecycle) · [**5 Role Portals**](#-features-by-role) · [**Engineering Highlights**](#-key-engineering-highlights) · [**Architecture & Workers**](#-system-architecture) · [**Quickstart**](#-getting-started) · [**Demo Accounts**](#-demo-accounts)
+[**About**](#-about) · [**Screenshots**](#-interface-preview) · [**Rental Lifecycle**](#-end-to-end-rental-lifecycle) · [**5 Role Portals**](#-features-by-role) · [**Engineering Highlights**](#-key-engineering-highlights) · [**Architecture & Workers**](#-system-architecture) · [**Quickstart**](#-getting-started) · [**Demo Accounts**](#-demo-accounts)
 
 </div>
 
@@ -31,6 +31,41 @@
 | **Domain Data Model** | **25 SQL Server tables** modeled via EF Core + idempotent `DbSeeder` |
 | **Backend Automation** | **6 background workers** (PayOS reconciliation, cash hold & renewal expiry, overdue escalation, emails, workflows) |
 | **Automated Verification** | **50 backend unit test files** + **8 API integration test files** (xUnit) + **30+ frontend test suites** & Playwright E2E |
+
+---
+
+## 🖼️ Interface Preview
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <b>Landing &amp; Quick Search</b><br/>
+      <img src="docs/screenshots/home.png" width="100%" alt="SafeSpace Home & Quick Search" />
+    </td>
+    <td width="33%" align="center">
+      <b>12 Facilities Directory &amp; Filters</b><br/>
+      <img src="docs/screenshots/facilities-map.png" width="100%" alt="SafeSpace Facilities Directory" />
+    </td>
+    <td width="33%" align="center">
+      <b>Facility Detail &amp; Live Pricing</b><br/>
+      <img src="docs/screenshots/unit-grid.png" width="100%" alt="SafeSpace Facility Detail & Booking" />
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <b>Customer Portal (Contracts &amp; QR Access)</b><br/>
+      <img src="docs/screenshots/customer-portal.png" width="100%" alt="SafeSpace Customer Portal" />
+    </td>
+    <td width="33%" align="center">
+      <b>Facility Staff Daily Task Board</b><br/>
+      <img src="docs/screenshots/staff-portal.png" width="100%" alt="SafeSpace Staff Portal" />
+    </td>
+    <td width="33%" align="center">
+      <b>System Admin Account &amp; RBAC Panel</b><br/>
+      <img src="docs/screenshots/admin-portal.png" width="100%" alt="SafeSpace Admin Portal" />
+    </td>
+  </tr>
+</table>
 
 ---
 
