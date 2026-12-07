@@ -1,0 +1,42 @@
+name: Deploy Live Demo (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: SafeSpace-Customer-UI/SafeSpace-Customer-UI/package-lock.json
+      - working-directory: SafeSpace-Customer-UI/SafeSpace-Customer-UI
+        run: npm ci
+      - name: Build standalone frontend demo
+        working-directory: SafeSpace-Customer-UI/SafeSpace-Customer-UI
+        env:
+          VITE_USE_API: "false"
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: SafeSpace-Customer-UI/SafeSpace-Customer-UI/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
