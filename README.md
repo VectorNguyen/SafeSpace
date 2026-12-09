@@ -14,9 +14,17 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose_+_Caddy-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 
-[**Live Demo**](https://vectornguyen.github.io/SafeSpace/) · [**About**](#-about) · [**Screenshots**](#-interface-preview) · [**Rental Lifecycle**](#-end-to-end-rental-lifecycle) · [**5 Role Portals**](#-features-by-role) · [**Engineering Highlights**](#-key-engineering-highlights) · [**Architecture & Workers**](#-system-architecture) · [**Quickstart**](#-getting-started) · [**Demo Accounts**](#-demo-accounts)
+[**Live Demo**](https://vectornguyen.github.io/SafeSpace/) · [The problem](#-the-problem) · [Screenshots](#-interface-preview) · [Features by role](#-features-by-role) · [My role](#-my-role-and-how-it-was-built) · [Engineering highlights](#-key-engineering-highlights) · [Architecture](#-system-architecture) · [Run it locally](#-getting-started) · [Demo accounts](#-demo-accounts)
 
 </div>
+
+---
+
+## 💡 The problem
+
+A self-storage business with many sites has to keep a lot of moving parts in step: which units are free on which dates, who has reserved what and for how long, whether a payment really arrived, who may open which door and until when, and what happens when a customer extends, returns late or moves out with damage. Done with spreadsheets, phone calls and paper contracts, units get double-booked, deposits are refunded inconsistently, and nobody can see the whole picture.
+
+**SafeSpace puts the whole rental lifecycle in one system**, with a separate portal for each of the five people involved: the customer, facility staff, the facility manager, the operations manager and the system admin.
 
 ---
 
@@ -112,6 +120,24 @@ flowchart LR
 | **🧑‍💼 Facility Manager** | Manage facility unit inventory, statuses, and pricing; allocate units and approve contract renewals (including unit moves); monitor overdue contracts & cases; confirm final **settlements and deposit refunds** in one click; review facility performance reports. |
 | **📊 Operations Manager** | Cross-facility business governance across all 12 sites; author and version **deposit, renewal, cancellation, return, and overdue policies** (with tracked customer consent); configure fee schedules & discounts; monitor system-wide revenue and occupancy analytics. |
 | **🛡️ System Admin** | Manage user accounts, roles, and facility-scoped active assignments (max 1 active facility per staff/manager); audit **login history** and **activity logs**; operate built-in **Smart Door QR Simulator** and demo/rate/contract diagnostic tools. |
+
+---
+
+## 🙋 My role and how it was built
+
+SafeSpace was a four-person capstone team. My part ran from the first analysis of the brief to the finished interface:
+
+| Stage | What I did |
+|---|---|
+| **1. Analyse the brief** | Broke the assignment down into actors, goals and the main rental flows, and listed the open questions to settle with the team and the lecturer. |
+| **2. Software requirements** | Finalised the software requirements specification: 5 roles, 27 use cases and 7 business flows. |
+| **3. Diagrams** | Drew the project's diagrams so the team agreed on the flows and the system structure before building. |
+| **4. UI design** | Designed the full interface in Figma ("SafeSpace – Modern UI"): every portal, screen and state, used by the whole team as the reference for layout and behaviour. |
+| **5. Front end** | Built the complete React front end for all five portals (Customer, Facility Staff, Facility Manager, Operations Manager, System Admin) and connected it to the team's API. |
+| **6. Decisions and business rules** | Owned the decision log and the business rules (`BR01–BR30`): rental intervals, holds and payment deadlines, deposits and refunds, renewals and unit moves, returns, overdue handling and door access. When the requirements, the design and the code disagreed, I settled it with the team and recorded the decision. |
+| **7. Fixing and polishing** | Found and fixed most of the smaller bugs across the app during integration and testing before the defence. |
+
+The back-end services and infrastructure were built together with the rest of the team (see [Team](#-team--contributions)).
 
 ---
 
@@ -250,6 +276,14 @@ npm run test:auth-support   # Playwright E2E
 
 ---
 
+## 🧭 Known limits
+
+- **The public demo is front end only.** The GitHub Pages version runs on sample data in the browser; real payments, emails and door access need the .NET API and SQL Server.
+- **Payments and doors are simulated outside production.** PayOS runs in test mode locally, and door access is tried with the built-in QR door simulator rather than real hardware.
+- **Built for a course.** The 12 facilities, prices and policies are realistic sample data, not a live business.
+
+---
+
 ## 🔑 Demo Accounts
 
 | Role | Username | Password | Scope |
@@ -298,7 +332,7 @@ SafeSpace/
 | **Ngọc Mai** | [@maingocse](https://github.com/maingocse) |
 | **Phan Tiến** | [@TienPhanSE](https://github.com/TienPhanSE) |
 
-**My core contributions:** Designed the UI system in Figma and built the majority of the **React 19 multi-portal frontend** (Customer, Facility Staff, Facility Manager, Operations Manager, and System Admin), engineered the backend **return, deposit refund, and contract renewal services**, and implemented the core domain business rules for **timed unit holds, overdue escalation, and QR/PIN door access**.
+**My contributions:** requirements analysis and the SRS, system diagrams, the full UI design in Figma, the complete React front end for all five portals, the decision log and business rules, and most of the smaller bug fixes. Details in [My role and how it was built](#-my-role-and-how-it-was-built).
 
 ---
 
